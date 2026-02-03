@@ -1,3 +1,5 @@
+"use client";
+
 import {
   AccordionGroup,
   AssistiveText,
@@ -17,6 +19,7 @@ import {
   TextArea,
   TextInput,
 } from "@dfds-frontend/navigator-components";
+import { CheckinIconComponent } from "@dfds-frontend/navigator-icons/icons";
 
 export default function Home() {
   return (
@@ -163,11 +166,8 @@ export default function Home() {
             </div>
           </div>
           <div className="mt-semantic-global-md flex items-center gap-semantic-global-sm">
-            <Button
-              icon="CheckinIcon"
-              iconPosition="left"
-              onClick={() => alert("Draft saved")}
-            >
+            <Button onClick={() => alert("Draft saved")}>
+              <CheckinIconComponent className="size-4" />
               Save draft
             </Button>
             <Button

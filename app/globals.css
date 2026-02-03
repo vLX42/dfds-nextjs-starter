@@ -1,10 +1,13 @@
+@import "../node_modules/@dfds-frontend/compass-ui/dist/styles/base.css";
+@import "../node_modules/@dfds-frontend/compass-ui/dist/styles/theme.css";
 @import "tailwindcss";
 @import "@dfds-frontend/navigator-styles/tailwind/v4";
 @import "@dfds-frontend/navigator-styles/fonts";
 @import "@dfds-frontend/navigator-components/styles";
 
 @source "../node_modules/@dfds-frontend/compass-ui";
-@source "../node_modules/@dfds-frontend/navigator-components";
+@source "../node_modules/@dfds-frontend/navigator-components/dist";
+@source not "../node_modules/@dfds-frontend/navigator-components/dist/packages";
 
 body {
   margin: 0;
