@@ -1,64 +1,225 @@
-import Image from "next/image";
+import {
+  AccordionGroup,
+  AssistiveText,
+  Body,
+  Button,
+  ErrorText,
+  Grid,
+  Heading,
+  InlineNotification,
+  GlobalNotification,
+  Label,
+  LoadingSpinner,
+  Numbers,
+  Skeleton,
+  StatusBadge,
+  Text,
+  TextArea,
+  TextInput,
+} from "@dfds-frontend/navigator-components";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="min-h-screen bg-semantic-global-background-light-grey text-semantic-global-text-default">
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-semantic-global-lg px-semantic-global-lg py-semantic-global-lg">
+        <GlobalNotification
+          variant="info"
+          emphasis="medium"
+          text="Two shipments require review before 16:00 CET."
+          primaryAction={{
+            children: "Review now",
+            onClick: () => alert("Review queue opened"),
+          }}
+          secondaryAction={{
+            children: "Snooze",
+            onClick: () => alert("Snoozed for 30 minutes"),
+          }}
+          dismissible
+          onDismiss={() => alert("Notification dismissed")}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        <InlineNotification
+          variant="success"
+          heading="Live tracking synced"
+          message="AIS updates are flowing normally across all regions."
+        />
+
+        <Grid type="spacious" className="w-full">
+          <section className="col-span-4 rounded-semantic-global-md bg-semantic-global-background-white p-semantic-global-md shadow-sm">
+            <Body size="sm" weight="medium">
+              Active shipments
+            </Body>
+            <Numbers size="lg">1,284</Numbers>
+            <Text className="text-semantic-global-text-light">
+              +6.4% this week
+            </Text>
+          </section>
+          <section className="col-span-4 rounded-semantic-global-md bg-semantic-global-background-white p-semantic-global-md shadow-sm">
+            <Body size="sm" weight="medium">
+              Containers at risk
+            </Body>
+            <div className="flex items-center gap-semantic-global-2xs">
+              <Numbers size="lg">27</Numbers>
+              <StatusBadge status="warning" emphasis="high" label="Attention" />
+            </div>
+          </section>
+          <section className="col-span-4 rounded-semantic-global-md bg-semantic-global-background-white p-semantic-global-md shadow-sm">
+            <Body size="sm" weight="medium">
+              Carbon intensity
+            </Body>
+            <Numbers size="lg">82%</Numbers>
+            <Text className="text-semantic-global-text-light">
+              Below target by 3%
+            </Text>
+          </section>
+        </Grid>
+
+        <section className="grid gap-semantic-global-lg lg:grid-cols-[2fr_1fr]">
+          <div className="rounded-semantic-global-md bg-semantic-global-background-white p-semantic-global-lg shadow-sm">
+            <div className="flex items-center justify-between">
+              <Heading as="h2" size="md">
+                Shipment approvals
+              </Heading>
+              <Button
+                variant="secondary"
+                onClick={() => alert("Exported report")}
+              >
+                Export list
+              </Button>
+            </div>
+            <div className="mt-semantic-global-md grid gap-semantic-global-md">
+              <div className="flex items-center justify-between rounded-semantic-global-sm border border-semantic-global-border-light p-semantic-global-sm">
+                <div>
+                  <Body weight="medium">Copenhagen → Rotterdam</Body>
+                  <Text className="text-semantic-global-text-light">
+                    DFDS-48392 · 12 pallets
+                  </Text>
+                </div>
+                <StatusBadge status="info" label="Queued" />
+              </div>
+              <div className="flex items-center justify-between rounded-semantic-global-sm border border-semantic-global-border-light p-semantic-global-sm">
+                <div>
+                  <Body weight="medium">Oslo → Immingham</Body>
+                  <Text className="text-semantic-global-text-light">
+                    DFDS-48387 · 4 trailers
+                  </Text>
+                </div>
+                <StatusBadge status="success" label="Approved" />
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-semantic-global-md bg-semantic-global-background-white p-semantic-global-lg shadow-sm">
+            <Heading as="h3" size="sm">
+              Activity feed
+            </Heading>
+            <div className="mt-semantic-global-md space-y-semantic-global-sm">
+              <Skeleton type="text" />
+              <Skeleton type="text" />
+              <Skeleton type="rectangle" className="h-16" />
+              <div className="flex items-center gap-semantic-global-sm">
+                <LoadingSpinner size="md" />
+                <Body size="sm">Syncing terminal status...</Body>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="rounded-semantic-global-md bg-semantic-global-background-white p-semantic-global-lg shadow-sm">
+          <Heading as="h2" size="md">
+            Create dispatch note
+          </Heading>
+          <div className="mt-semantic-global-md grid gap-semantic-global-md lg:grid-cols-2">
+            <TextInput
+              name="reference"
+              label="Reference ID"
+              assistiveText="Use the booking reference or customer order ID."
+              placeholder="DFDS-00128"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+            <TextInput
+              name="route"
+              label="Route"
+              errorText="Route is required before approval."
+              placeholder="Copenhagen → Rotterdam"
+            />
+            <TextArea
+              name="notes"
+              label="Dispatch notes"
+              assistiveText="Keep this under 180 characters."
+              counter={180}
+              placeholder="Add handling notes for the terminal team."
+            />
+            <div className="flex flex-col gap-semantic-global-xs">
+              <Label htmlFor="quick-search">Quick search</Label>
+              <input
+                id="quick-search"
+                className="w-full rounded-semantic-global-sm border border-semantic-global-border-light bg-semantic-global-background-white px-semantic-global-sm py-semantic-global-xs text-sm"
+                placeholder="Search by vehicle or vessel"
+              />
+              <AssistiveText>
+                Search runs across active and archived bookings.
+              </AssistiveText>
+              <ErrorText>Indexing delay: 2 minutes</ErrorText>
+            </div>
+          </div>
+          <div className="mt-semantic-global-md flex items-center gap-semantic-global-sm">
+            <Button
+              icon="CheckinIcon"
+              iconPosition="left"
+              onClick={() => alert("Draft saved")}
+            >
+              Save draft
+            </Button>
+            <Button
+              variant="ghostSecondary"
+              onClick={() => alert("Changes discarded")}
+            >
+              Discard
+            </Button>
+          </div>
+        </section>
+
+        <section className="rounded-semantic-global-md bg-semantic-global-background-white p-semantic-global-lg shadow-sm">
+          <Heading as="h2" size="md">
+            Operations playbook
+          </Heading>
+          <Body size="sm" className="mt-semantic-global-2xs">
+            Use the guidance below when prioritising hazardous cargo.
+          </Body>
+          <AccordionGroup
+            type="multiple"
+            heading="Priority rules"
+            items={[
+              {
+                title: "Hazardous shipments",
+                children: (
+                  <Body size="sm">
+                    Any hazardous cargo requires double validation and a senior
+                    review before loading.
+                  </Body>
+                ),
+              },
+              {
+                title: "Temperature controlled",
+                children: (
+                  <Body size="sm">
+                    Confirm reefers have power allocation before releasing
+                    boarding documents.
+                  </Body>
+                ),
+              },
+              {
+                title: "Late gate-in",
+                children: (
+                  <Body size="sm">
+                    Gate-ins within 2 hours of departure need a manual manifest
+                    update.
+                  </Body>
+                ),
+              },
+            ]}
+          />
+        </section>
       </main>
     </div>
   );
